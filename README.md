@@ -26,6 +26,10 @@ python -B -m unittest discover -s tests -v
 
 自检会用内置样例执行任务，并检查能否从导出的任务记录找回结果。它在临时目录使用 SQLite，无需额外运行数据库服务。
 
+## 直连收发与持久回执
+
+新增独立的[直连交接工具](docs/direct_handoff.md)。它把 UTF-8 消息和回复送到收件箱，并在本机账本记录持久回执，方便核对双向投递。端点由使用者配置，默认只连接本机。公开验收使用合成资料和本机回环连接，无头 CLI 自动执行尚待接入。
+
 ## 继续了解
 
 - [v0.1.0 源码](https://github.com/hjh939325136-alt/superagent-dispatch/tree/v0.1.0)

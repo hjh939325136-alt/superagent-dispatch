@@ -26,6 +26,10 @@ python -B -m unittest discover -s tests -v
 
 The self-test runs built-in sample jobs and checks that their results can be read back from exported task history. It uses SQLite in a temporary directory and needs no separate database service.
 
+## Direct handoff and durable receipts
+
+The standalone [direct handoff tools](docs/direct_handoff.en.md) deliver UTF-8 messages and replies to inboxes and record durable receipts in a local ledger. Endpoints are configurable and default to loopback. Public acceptance uses synthetic data and loopback connections. Automatic headless CLI execution remains pending.
+
 ## Connect your own script
 
 Start with the [sample content adapter](sa_dispatch_hotspot/__init__.py). Dispatch writes a JSON request file, and your script returns a JSON response with the same `request_id`. The [v0.1.0 adapter reference](https://github.com/hjh939325136-alt/superagent-dispatch/blob/v0.1.0/README.md#use-a-project-adapter) explains registration, duplicate requests, and what to do when the result of a write is uncertain.
