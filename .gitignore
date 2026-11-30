@@ -14,3 +14,8 @@ identities.json
 /artifacts/
 /journal/
 /state/
+handoff.token
+/inbox/
+/outbox/
+/outbox-sent/
+/outbox-rejected/

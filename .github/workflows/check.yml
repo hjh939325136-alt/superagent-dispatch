@@ -19,5 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Use a canonical temporary directory on macOS
+        if: runner.os == 'macOS'
+        run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
       - run: python -B -m unittest discover -s tests -v
       - run: python -B -m sa_dispatch selftest
