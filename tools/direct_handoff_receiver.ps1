@@ -31,12 +31,15 @@ $addressBytes = $hostAddress.GetAddressBytes()
 if ($addressBytes[0] -eq 0 -or $addressBytes[0] -ge 224) {
     throw 'Use a specific unicast server address'
 }
-if ([IO.Path]::GetFullPath($Root) -ine $Root) {
+if (![IO.Path]::IsPathRooted($Root) -or
+    [IO.Path]::GetPathRoot($Root) -notmatch '^[A-Za-z]:[\\/]$' -or
+    $Root -match '[\\/]\.\.?([\\/]|$)') {
     throw 'Use an absolute receiver root without parent traversal'
 }
+$Root = [IO.Path]::GetFullPath($Root)
 if ($lab) {
     if ($PSBoundParameters.ContainsKey('ServerUri')) { throw 'LabPort requires the default loopback server' }
-    $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
+    $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\\')
     if ([IO.Path]::GetDirectoryName($Root) -ine $tempRoot -or
         [IO.Path]::GetFileName($Root) -cnotmatch '^SuperAgentDirectLab-[a-f0-9]{32}$') {
         throw 'Lab requires a dedicated temporary directory'

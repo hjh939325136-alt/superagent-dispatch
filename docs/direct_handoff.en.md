@@ -18,6 +18,8 @@ The suite generates its messages and enrollment token at runtime and uses tempor
 
 The checks cover a 256 KiB UTF-8 payload, worst-case JSON expansion, duplicate and conflicting submissions, concurrent replies, receipts, retention, and archived IDs that prevent replay. The configurable receiver also runs in a private temporary directory using `-ServerUri`. These results cover synthetic loopback delivery and local persistence. Physical power-loss recovery and unattended operation across devices require separate validation.
 
+Windows validation also starts the receiver using a short-path alias. The receiver rejects traversal before canonicalizing a valid absolute local path and checking its directories and ACLs.
+
 ## Configure a queue and receiver
 
 Choose existing absolute state directories and provision the same fresh 64-character lowercase hexadecimal token as `handoff.token` in the queue root and receiver root. Keep this token local. On POSIX its file permissions must be `0600`. On Windows its protected ACL must allow only the receiver account, SYSTEM, and Administrators to read it. The receiver checks ACLs without editing them. Its state and script must also pass the writer allowlist.

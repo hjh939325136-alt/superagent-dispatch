@@ -991,11 +991,11 @@
   },
   "docs/direct_handoff.en.md": {
     "source": "portable direct handoff release",
-    "staged_sha256": "8241a53bde206be476c9ef7cb734b4f6089630daf15b84bc8bae8fe898f89426"
+    "staged_sha256": "0a9dc5e3febcab59850504b7a196ae95eb96abc1d5281db621ed2f52a46b05cb"
   },
   "docs/direct_handoff.md": {
     "source": "portable direct handoff release",
-    "staged_sha256": "4c94b67eab12a7631551e8f79ce195d0e5cd2257b2d6912e11702de099342483"
+    "staged_sha256": "8ce079122a3f6b06afe2a1a38ae11cef04c90b1aede989d37ee60c827f90f028"
   },
   "examples/backup-target.json": {
     "source": "tools/m0_portable/backup-target.json",
@@ -1168,7 +1168,7 @@
   },
   "tests/test_direct_handoff.py": {
     "source": "portable direct handoff release",
-    "staged_sha256": "fd2490d97dc92e08fceaf18104caac5e14c1aa852a0ad12e84cd861d64fef319"
+    "staged_sha256": "72c4184c935d980b6ac2a58aaa8ba811b6652a2a3a51d9acdcfeb0896fe0b430"
   },
   "tools/direct_handoff_queue.py": {
     "source": "portable direct handoff release",
@@ -1176,7 +1176,7 @@
   },
   "tools/direct_handoff_receiver.ps1": {
     "source": "portable direct handoff release",
-    "staged_sha256": "eb480ea2a93abbfed2bd956d060dd78322a4e8d9a5e337a625e57f39f7eba526"
+    "staged_sha256": "9c6e31d27a354915e6f0df0f0c27bf478d6e1c2fadcf45700cd656a8925bb548"
   },
   "tools/direct_handoff_sender.py": {
     "source": "portable direct handoff release",

@@ -238,3 +238,12 @@ Adds configurable bidirectional direct handoff and durable inbox receipts, with 
 - Checks cover bidirectional Chinese text, the 256 KiB bound, worst-case JSON expansion, duplicate and conflicting submissions, concurrency, full-queue retry, invalid outbox entries, ACLs, and delivery-time retention.
 - Public acceptance uses temporary directories, synthetic data, and loopback connections. Device identities, addresses, paths, internal runbooks, and real operational evidence remain local.
 - An inbox receipt confirms that a file was saved. Automatic headless CLI execution remains pending. Physical power-loss recovery and sustained cross-device operation require separate acceptance.
+
+## 0.1.1-m0.25 (2026-11-30)
+
+Fixes Windows short-path handling in the direct handoff receiver and adds a real short-path startup check.
+
+- GitHub Windows runners exposed rejection of temporary directory short paths. The receiver now rejects traversal first, canonicalizes valid absolute local paths, and continues to check directory links and ACLs.
+- Checks cover bidirectional Chinese text, the 256 KiB bound, worst-case JSON expansion, duplicate and conflicting submissions, concurrency, full-queue retry, invalid outbox entries, ACLs, and delivery-time retention.
+- Public acceptance uses temporary directories, synthetic data, and loopback connections. Device identities, addresses, paths, internal runbooks, and real operational evidence remain local.
+- An inbox receipt confirms that a file was saved. Automatic headless CLI execution remains pending. Physical power-loss recovery and sustained cross-device operation require separate acceptance.
