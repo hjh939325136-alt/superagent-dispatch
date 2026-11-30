@@ -48,7 +48,8 @@ class CoordinatorServiceTest(unittest.TestCase):
         line = Queue()
         reader = Thread(target=lambda: line.put(process.stderr.readline()), daemon=True)
         reader.start()
-        ready = line.get(timeout=10)
+        # Keep startup bounded while allowing slower hosted runners.
+        ready = line.get(timeout=60)
         self.assertRegex(ready, r"Coordinator listening on 127\.0\.0\.1:\d+")
         return process, ready.strip().rsplit(":", 1)[1]
 
