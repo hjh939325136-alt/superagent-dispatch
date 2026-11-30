@@ -3,6 +3,10 @@
     "source": "public preview packaging",
     "staged_sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
   },
+  ".gitignore": {
+    "source": "portable direct handoff release",
+    "staged_sha256": "3414cc5d75573075f392fb51cefb8ab2fc91aa44afebeda2995c567298532639"
+  },
   "AGENTS.md": {
     "source": "public preview documentation",
     "staged_sha256": "70031e82353488bfe0d47383035f16bd2f5f94247a65b0ad61c4c89d475a66ad"
@@ -25,12 +29,12 @@
     "staged_sha256": "a3888a27340084cf3448cc99777f56876717904165ffc4312b08b1db42818069"
   },
   "README.en.md": {
-    "source": "public preview documentation",
-    "staged_sha256": "7fec9582dcea388a3ab236e70f4d8097f4edd61ce802c6924255b1a661a37b93"
+    "source": "portable direct handoff release",
+    "staged_sha256": "923bd0a557825dc0d5b6938690de153df0b4744033cbeb22381e7432a6aceb29"
   },
   "README.md": {
-    "source": "public preview documentation",
-    "staged_sha256": "5b0afb94a108a6c631ac18de200f43f87bacc41915fea0fc1c473f3f51847bf0"
+    "source": "portable direct handoff release",
+    "staged_sha256": "5961308da92aba03c70d7eda9826f54c76d1bb12ab1b46d717940e979ceda2c8"
   },
   "dispatch/LICENSE": {
     "source": "dispatch/LICENSE",
@@ -985,6 +989,14 @@
     "source_sha256": "6ee842a69f439c409264f32313e5c840ffe4d51c0ce3705ceb1f3463887350da",
     "staged_sha256": "6ee842a69f439c409264f32313e5c840ffe4d51c0ce3705ceb1f3463887350da"
   },
+  "docs/direct_handoff.en.md": {
+    "source": "portable direct handoff release",
+    "staged_sha256": "8241a53bde206be476c9ef7cb734b4f6089630daf15b84bc8bae8fe898f89426"
+  },
+  "docs/direct_handoff.md": {
+    "source": "portable direct handoff release",
+    "staged_sha256": "4c94b67eab12a7631551e8f79ce195d0e5cd2257b2d6912e11702de099342483"
+  },
   "examples/backup-target.json": {
     "source": "tools/m0_portable/backup-target.json",
     "source_sha256": "0c7875fb7d4c6a89605755ad9fc858c839b114587f98285f1103eb101128d943",
@@ -1153,6 +1165,26 @@
     "source": "tools/m0_portable/superagent.py",
     "source_sha256": "c800aaf5d7f0b25d1d38f5a05395f38392d7828d4a0c57d0bf205c838bdcdd55",
     "staged_sha256": "c800aaf5d7f0b25d1d38f5a05395f38392d7828d4a0c57d0bf205c838bdcdd55"
+  },
+  "tests/test_direct_handoff.py": {
+    "source": "portable direct handoff release",
+    "staged_sha256": "fd2490d97dc92e08fceaf18104caac5e14c1aa852a0ad12e84cd861d64fef319"
+  },
+  "tools/direct_handoff_queue.py": {
+    "source": "portable direct handoff release",
+    "staged_sha256": "46a8a97475c851d0f5249dcb5c607aeb019a7b70a1a6b5382f5ce91158ce76d7"
+  },
+  "tools/direct_handoff_receiver.ps1": {
+    "source": "portable direct handoff release",
+    "staged_sha256": "eb480ea2a93abbfed2bd956d060dd78322a4e8d9a5e337a625e57f39f7eba526"
+  },
+  "tools/direct_handoff_sender.py": {
+    "source": "portable direct handoff release",
+    "staged_sha256": "a1c44e0e7eda0ef0930bade35c23ca9b8883bc1d1404615eda8b067093b5baf3"
+  },
+  "tools/direct_handoff_transport.py": {
+    "source": "portable direct handoff release",
+    "staged_sha256": "5e398e954fa9d3c59cb50ff9e5dd853917e192c455b99b67af3d9eb1e4d16d15"
   },
   "tools/m0_agent/CAMPAIGN.en.md": {
     "source": "public preview documentation",

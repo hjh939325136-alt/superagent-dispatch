@@ -78,6 +78,10 @@ The preview adds [unified offline installation](tools/m0_installer/COMPOSED.en.m
 
 The preview adds an [isolated Hermes comparison](tools/m0_compare/README.en.md) for a fixed worker and a tool-capable host, using synthetic material, bounded requests, and known-response reconciliation.
 
+## Direct handoff and durable receipts
+
+The standalone [direct handoff tools](docs/direct_handoff.en.md) deliver UTF-8 messages and replies to inboxes and record durable receipts in a local ledger. Endpoints are configurable and default to loopback. Public acceptance uses synthetic data and loopback connections. Automatic headless CLI execution remains pending.
+
 ## Current status
 
 One live model slot has been verified with the shared ledger in an isolated VM. See the [development updates](DEVELOPMENT_UPDATES.en.md) for scope.

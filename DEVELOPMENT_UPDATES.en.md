@@ -229,3 +229,12 @@ The first DEV trial exercises a disposable queue, worker credential rotation, an
 - The trial checks that dispatch and worker identities cannot substitute for each other.
 - Clients receive disposable test credentials via their process environment. After restart, the retired credential is rejected and the new one finishes the previously queued job.
 - A clean rebuild creates independent credentials and ledger state, and the trial cleans up its loopback service and temporary files.
+
+## 0.1.1-m0.24 (2026-11-30)
+
+Adds configurable bidirectional direct handoff and durable inbox receipts, with bilingual documentation and synthetic acceptance tests.
+
+- The queue and receiver use generic roles and explicit endpoints that default to loopback. Messages and replies keep IDs, content hashes, delivery state, and durable receipts.
+- Checks cover bidirectional Chinese text, the 256 KiB bound, worst-case JSON expansion, duplicate and conflicting submissions, concurrency, full-queue retry, invalid outbox entries, ACLs, and delivery-time retention.
+- Public acceptance uses temporary directories, synthetic data, and loopback connections. Device identities, addresses, paths, internal runbooks, and real operational evidence remain local.
+- An inbox receipt confirms that a file was saved. Automatic headless CLI execution remains pending. Physical power-loss recovery and sustained cross-device operation require separate acceptance.
