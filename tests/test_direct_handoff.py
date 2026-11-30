@@ -725,6 +725,34 @@ class DirectHandoffClosureTests(unittest.TestCase):
             self.assertNotIn(b'"state":"ready"', result.stdout)
         self.assertEqual(list(self.root.glob("inbox/*")), [])
 
+    def test_windows_receiver_accepts_normalized_short_path(self):
+        if sys.platform != "win32":
+            self.skipTest("Windows PowerShell short-path test")
+        root = Path(tempfile.gettempdir()) / f"SuperAgentDirectLab-{uuid4().hex}"
+        root.mkdir()
+        (root / "handoff.token").write_text(self.token, encoding="ascii")
+        server, thread = self._start_server()
+        env = dict(os.environ, SA_DIRECT_ALIAS_ROOT=str(root),
+                   SA_DIRECT_RECEIVER=str(TOOLS_DIR / "direct_handoff_receiver.ps1"),
+                   SA_DIRECT_ALIAS_PORT=str(server.server_port))
+        script = """
+        $ErrorActionPreference='Stop'
+        $folder=(New-Object -ComObject Scripting.FileSystemObject).GetFolder($env:SA_DIRECT_ALIAS_ROOT)
+        $alias=$folder.ShortPath
+        & $env:SA_DIRECT_RECEIVER -Root $alias -Continuous -Seconds 1 -LabPort ([int]$env:SA_DIRECT_ALIAS_PORT)
+        """
+        try:
+            result = subprocess.run(
+                ["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "RemoteSigned",
+                 "-Command", script], env=env, capture_output=True, timeout=15)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(b'"state":"ready"', result.stdout)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
+            shutil.rmtree(root, ignore_errors=True)
+
     def test_control_char_envelope_retention_and_path_traversal(self):
         # 1) 256 KiB \x01 worst-case JSON (~1.57 MB wire) succeeds over POST /reply with full body
         worst = make_packet("\x01" * pilot.MAX_PAYLOAD)
